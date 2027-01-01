@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Sistem tepsisi simgesi (NotifyIcon) için -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FpsOverlay</RootNamespace>
+    <AssemblyName>FpsOverlay</AssemblyName>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Masaüstü / görev çubuğu simgesi -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <!-- Tek dosyalık, .NET kurulu olmasa da çalışan exe -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF ile WinForms birlikte kullanılınca çıkan isim çakışmalarını (Application, MessageBox...) önler -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <!-- Pencere ve tepsi simgesi olarak da kullanılır -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Sıcaklık, yük, güç ve VRAM sensörleri -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.4" />
+    <!-- ETW üzerinden oyunların Present (kare) olaylarını dinleyip FPS hesaplamak için -->
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.16" />
+    <!-- Sıvı cam için GPU tabanlı (DXGI Desktop Duplication) hızlı ekran yakalama -->
+    <PackageReference Include="SharpDX" Version="4.2.0" />
+    <PackageReference Include="SharpDX.Mathematics" Version="4.2.0" />
+    <PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
+    <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+    <!-- Windows'un kendi CPU kullanım sayacı (Görev Yöneticisi ile aynı değer) -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+FPS Overlay
+===========
+
+KURULUM
+  1. Bu zip'i bir klasore AYIKLA (zip icinden calistirma).
+  2. Kur.bat dosyasina cift tikla.
+  3. Masaustunde "FPS Overlay" simgesi olusur. Ona cift tikla.
+
+  Hicbir sey (.NET, SDK) kurman gerekmez; her sey exe'nin icinde.
+
+"Windows bilgisayarinizi korudu" uyarisi cikarsa
+  Uygulama dijital olarak imzali degil, bu yuzden SmartScreen uyarisi gosterebilir.
+  "Ek bilgi" > "Yine de calistir" de. (Kur.bat dosyayi engelli isaretinden zaten kurtarir.)
+
+NEDEN YONETICI IZNI ISTIYOR?
+  FPS olcumu ve sicaklik/guc sensorleri icin gerekli.
+
+KALDIRMA
+  Baslat menusu > "FPS Overlay kaldir"  ya da  Ayarlar > Uygulamalar > FPS Overlay.
+  (Elle: kurulum klasorundeki Kaldir.bat)
+
+SORUN BILDIRIRKEN
+  Uygulamada Ayarlar > Veri > "Destek bilgisini kopyala" de ve panodakini yapistir.

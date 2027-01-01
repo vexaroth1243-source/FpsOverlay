@@ -1,0 +1,123 @@
+<UserControl x:Class="FpsOverlay.MetricCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="104">
+
+    <UserControl.Resources>
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#9AA0A6"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Fare üstüne gelince kart yumuşakça parlar -->
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="UIElement.MouseEnter">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverGlow" Storyboard.TargetProperty="Opacity"
+                                     To="1" Duration="0:0:0.18"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+        <EventTrigger RoutedEvent="UIElement.MouseLeave">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverGlow" Storyboard.TargetProperty="Opacity"
+                                     To="0" Duration="0:0:0.28"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Border Margin="0,0,0,8"
+            Background="{StaticResource TileBrush}"
+            BorderBrush="{StaticResource TileBorder}"
+            BorderThickness="1" CornerRadius="18">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="HoverGlow" Grid.ColumnSpan="2" CornerRadius="18" Background="#10FFFFFF"
+                    Opacity="0" IsHitTestVisible="False"/>
+
+            <!-- Sıcaklık uyarısı: eşik aşılınca yumuşakça kırmızı parlar -->
+            <Border x:Name="AlertGlow" Grid.ColumnSpan="2" CornerRadius="18" Background="#26FF3B30"
+                    BorderBrush="#99FF453A" BorderThickness="1" Opacity="0" IsHitTestVisible="False"/>
+
+            <Grid Margin="16,10,8,10">
+                <TextBlock x:Name="TitleText" FontSize="12" FontWeight="SemiBold" Foreground="#D0D3D8"
+                           VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                <Button x:Name="PlusButton" Style="{StaticResource IconBtn}" Content="+"
+                        Width="26" Height="26" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Click="Plus_Click" ToolTip="Göstergede göster"/>
+
+                <Canvas Width="46" Height="46" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                    <Path x:Name="RingBg" Stroke="#2EFFFFFF" StrokeThickness="4"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Path x:Name="RingFg" StrokeThickness="4"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Canvas>
+
+                <StackPanel Orientation="Horizontal" Margin="58,0,0,0" VerticalAlignment="Bottom">
+                    <!-- Açılışta değer gelene kadar soluk iskelet (sonra gerçek değer ya da "Yok") -->
+                    <Border x:Name="ValueSkeleton" Width="76" Height="26" CornerRadius="8" Background="#1CFFFFFF"
+                            VerticalAlignment="Bottom" Margin="0,0,0,6" Visibility="Collapsed"/>
+                    <TextBlock x:Name="ValueText" FontSize="32" Foreground="#FFFFFF" Text="Yok"/>
+                    <TextBlock x:Name="UnitText" FontSize="11" Foreground="#9AA0A6"
+                               VerticalAlignment="Bottom" Margin="5,0,0,8"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Column="1" Margin="4,10,12,10" Background="#22000000" CornerRadius="12" ClipToBounds="True">
+                <Grid>
+                <Border x:Name="Shimmer" CornerRadius="12" Visibility="Collapsed" IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <LinearGradientBrush.RelativeTransform>
+                                <TranslateTransform x:Name="ShimmerShift" X="-1"/>
+                            </LinearGradientBrush.RelativeTransform>
+                            <GradientStop Color="#00FFFFFF" Offset="0"/>
+                            <GradientStop Color="#16FFFFFF" Offset="0.5"/>
+                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Canvas x:Name="GraphCanvas" Background="Transparent" ClipToBounds="True"
+                        SizeChanged="Graph_SizeChanged" MouseMove="Graph_MouseMove" MouseLeave="Graph_MouseLeave">
+                    <Path x:Name="AreaPath"/>
+                    <Path x:Name="LinePath" StrokeThickness="2" StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Line x:Name="HoverLine" Stroke="#40FFFFFF" StrokeThickness="1"
+                          Visibility="Collapsed" IsHitTestVisible="False"/>
+                    <Ellipse x:Name="LastDot" Width="8" Height="8" Visibility="Collapsed" IsHitTestVisible="False"/>
+                    <Ellipse x:Name="HoverDot" Width="10" Height="10" Stroke="White" StrokeThickness="2"
+                             Visibility="Collapsed" IsHitTestVisible="False"/>
+                    <Border x:Name="Bubble" Visibility="Collapsed" IsHitTestVisible="False"
+                            CornerRadius="10" Padding="9,4" Background="#EE2A2C33"
+                            BorderBrush="#33FFFFFF" BorderThickness="1">
+                        <TextBlock x:Name="BubbleText" FontSize="11" FontWeight="SemiBold" Foreground="White"/>
+                    </Border>
+                </Canvas>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

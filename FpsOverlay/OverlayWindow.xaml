@@ -1,0 +1,50 @@
+<Window x:Class="FpsOverlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FpsOverlay Gösterge"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        ResizeMode="NoResize" SizeToContent="WidthAndHeight"
+        SizeChanged="Window_SizeChanged"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border CornerRadius="14" BorderThickness="1" Padding="14,9">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#C42A2D34" Offset="0"/>
+                <GradientStop Color="#C0121418" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#44FFFFFF" Offset="0"/>
+                <GradientStop Color="#12FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.LayoutTransform>
+            <ScaleTransform x:Name="ScaleT" ScaleX="1" ScaleY="1"/>
+        </Border.LayoutTransform>
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Tıklamayı geçir (Ctrl+Shift+F10)" Click="ClickThrough_Click"/>
+                <Separator/>
+                <MenuItem Header="Göstergeyi kapat" Click="Close_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <StackPanel x:Name="Root">
+            <TextBlock x:Name="FpsText" FontFamily="Consolas" FontSize="18" FontWeight="Bold"
+                       Foreground="#FF46D36A" Text="FPS --"/>
+            <TextBlock x:Name="CpuText" FontFamily="Consolas" FontSize="12" Foreground="#FFE6EDF3" Text="CPU --"/>
+            <TextBlock x:Name="GpuText" FontFamily="Consolas" FontSize="12" Foreground="#FFE6EDF3" Text="GPU --"/>
+            <TextBlock x:Name="RamText" FontFamily="Consolas" FontSize="12" Foreground="#FFE6EDF3" Text="RAM --"/>
+
+            <!-- Kare süresi (frametime) çizgisi: takılmalar rakamdan çok daha net görünür -->
+            <Canvas x:Name="GraphHost" Width="140" Height="26" Margin="0,6,0,0" HorizontalAlignment="Left"
+                    ClipToBounds="True" Visibility="Collapsed">
+                <Line X1="0" X2="140" Y1="13" Y2="13" Stroke="#14FFFFFF" StrokeThickness="1"/>
+                <Polyline x:Name="FtLine" Stroke="#FF46D36A" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+            </Canvas>
+        </StackPanel>
+    </Border>
+</Window>
